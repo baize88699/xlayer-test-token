@@ -1,0 +1,21 @@
+{
+  "network": "xlayerTestnet",
+  "chainId": 1952,
+  "address": "0xA0Cc1dd856Ce25c64aC73F103c1B470af4423368",
+  "deployTxHash": "0x4f2ac27860615955afe3c48da53388509a8524a4f536128bebcdecf3d89baeb2",
+  "blockNumber": 49194745,
+  "deployedAt": "2026-12-19T04:13:22.699Z",
+  "deployer": "0xEBcF2012d531B2aC21Ba725e8790B592e7690a6A",
+  "constructorArgs": {
+    "name": "Study Token",
+    "symbol": "STUDY",
+    "initialSupply": "1000000000000000000000000"
+  },
+  "token": {
+    "name": "Study Token",
+    "symbol": "STUDY",
+    "decimals": 18,
+    "totalSupply": "1000000000000000000000000",
+    "deployerBalance": "1000000000000000000000000"
+  }
+}

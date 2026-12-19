@@ -1,0 +1,25 @@
+{
+  "name": "xlayer-test-token",
+  "version": "1.0.0",
+  "private": true,
+  "description": "研究用 ERC-20 测试代币：部署到 OKX X Layer 测试网（Chain ID 1952）",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:testnet": "hardhat run scripts/deploy.js --network xlayerTestnet",
+    "check:testnet": "hardhat run scripts/check.js --network xlayerTestnet",
+    "demo:testnet": "hardhat run scripts/demo-transfer.js --network xlayerTestnet",
+    "wallet:new": "node scripts/new-wallet.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "@nomicfoundation/hardhat-network-helpers": "^1.1.2",
+    "@nomicfoundation/hardhat-verify": "^2.1.4",
+    "@openzeppelin/contracts": "^5.1.0",
+    "chai": "^4.5.0",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.17.0",
+    "hardhat": "^2.26.0"
+  }
+}

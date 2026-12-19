@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+cache/
+artifacts/
+typechain-types/
+hardhat-node.log
+deployments/hardhat.json
+deployments/localhost.json
+tools/oklink_verify_payload.json

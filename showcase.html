@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StudyToken · 链上作品记录 | X Layer 测试网</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --line: #e9e3d6;
+    --line-soft: #efeae0;
+    --ink: #14171e;
+    --ink-2: #3a4256;
+    --muted: #7c7a72;
+    --accent: #2f6f5e;
+    --accent-soft: rgba(47, 111, 94, 0.08);
+    --warn: #b06367;
+    --serif: "DM Serif Display", "Noto Serif SC", "Songti SC", "STSong", serif;
+    --sans: "Outfit", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.6;
+    background-image:
+      radial-gradient(circle at 100% 0%, rgba(47,111,94,.07), transparent 38%),
+      radial-gradient(circle at 0% 100%, rgba(201,123,63,.06), transparent 36%);
+    background-attachment: fixed;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 1024px; margin: 0 auto; padding: 40px 32px 56px; }
+
+  /* ---------- Hero ---------- */
+  .hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin: 0 0 12px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
+  h1 {
+    font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: 1.08;
+    margin: 0 0 14px; letter-spacing: -0.01em;
+  }
+  h1 .sym {
+    font-family: var(--mono); font-size: 15px; font-weight: 500; letter-spacing: .04em;
+    background: var(--accent); color: #fff; border-radius: 999px; padding: 4px 12px;
+    vertical-align: middle; margin-left: 10px; position: relative; top: -4px;
+  }
+  .lede { color: var(--ink-2); font-size: 15.5px; line-height: 1.7; margin: 0 0 18px; max-width: 560px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 500; color: var(--ink-2);
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+  }
+  .pill.ok { color: var(--accent); background: var(--accent-soft); border-color: rgba(47,111,94,.22); }
+  .pill svg { width: 13px; height: 13px; }
+
+  .stat-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 20px 22px; box-shadow: 0 4px 16px -2px rgba(0,0,0,.05);
+  }
+  .stat-main { padding-bottom: 14px; border-bottom: 1px dashed var(--line); margin-bottom: 14px; }
+  .stat-main .k { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+  .stat-main .v { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; display: flex; align-items: baseline; gap: 8px; }
+  .stat-main .v small { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .stat-grid .k { font-size: 11.5px; color: var(--muted); }
+  .stat-grid .v { font-size: 15px; font-weight: 600; font-family: var(--mono); letter-spacing: -0.01em; }
+
+  /* ---------- Sections ---------- */
+  section { margin-top: 44px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; margin: 0; }
+  .sec-head .sub { font-size: 12.5px; color: var(--muted); }
+  .sec-head svg { width: 18px; height: 18px; color: var(--accent); align-self: center; }
+
+  /* ---------- Timeline ---------- */
+  .timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 74px; top: 8px; bottom: 10px; width: 2px; background: var(--accent); opacity: .28; }
+  .timeline li { position: relative; padding-left: 106px; padding-bottom: 18px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: ""; position: absolute; left: 68px; top: 6px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--card); border: 2px solid var(--accent);
+  }
+  .timeline .when { position: absolute; left: 0; top: 3px; width: 58px; text-align: right; font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .timeline .when b { display: block; color: var(--ink); font-weight: 500; font-size: 13px; }
+  .tx {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.035);
+  }
+  .tx-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .tx-title { font-weight: 600; font-size: 15px; }
+  .tx-title .tag {
+    font-size: 11px; font-weight: 600; letter-spacing: .03em; color: var(--accent);
+    background: var(--accent-soft); border-radius: 6px; padding: 2px 8px; margin-left: 8px; vertical-align: 1px;
+  }
+  .tx-title .tag.transfer { color: #a45a1f; background: rgba(201,123,63,.12); }
+  .tx-hash { font-family: var(--mono); font-size: 12px; color: var(--muted); word-break: break-all; }
+  .tx-detail { color: var(--ink-2); font-size: 13.5px; margin: 6px 0 8px; }
+  .tx-meta { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .chip {
+    font-family: var(--mono); font-size: 11.5px; color: var(--ink-2);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 3px 8px;
+  }
+  .chip b { font-weight: 500; color: var(--muted); font-family: var(--sans); margin-right: 4px; }
+
+  /* ---------- Two column ---------- */
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.035);
+  }
+  .card h3 { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--muted); margin: 0 0 12px; text-transform: uppercase; }
+  .kv { display: grid; grid-template-columns: 96px 1fr; row-gap: 0; column-gap: 14px; margin: 0; font-size: 13.5px; }
+  .kv dt { color: var(--muted); padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .kv dd { margin: 0; padding: 7px 0; border-bottom: 1px dashed var(--line); word-break: normal; overflow-wrap: anywhere; }
+  .kv dd.mono { font-family: var(--mono); font-size: 12.5px; }
+  .kv dt:last-of-type, .kv dd:last-of-type { border-bottom: none; }
+
+  .cap-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+  .cap-list li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  .cap-list li:last-child { border-bottom: none; }
+  .cap-list .ic { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 20px; }
+  .ic.yes { background: var(--accent-soft); color: var(--accent); }
+  .ic.no { background: rgba(176,99,103,.10); color: var(--warn); }
+  .ic svg { width: 12px; height: 12px; }
+  .cap-list .why { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- Supply bar ---------- */
+  .supply { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+  .supply-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .supply-head .t { font-weight: 600; font-size: 14px; }
+  .supply-head .n { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .bar { height: 16px; border-radius: 8px; overflow: hidden; display: flex; background: var(--line-soft); }
+  .bar .seg-a { background: var(--accent); }
+  .bar .seg-b { background: #c97b3f; min-width: 3px; }
+  .legend { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; color: var(--ink-2); }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
+  .legend b { font-family: var(--mono); font-weight: 500; margin-left: 4px; }
+
+  /* ---------- Proof ---------- */
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .proof .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .proof .item .num { font-family: var(--serif); font-size: 28px; line-height: 1; color: var(--accent); }
+  .proof .item .lbl { font-size: 12.5px; font-weight: 600; margin: 6px 0 3px; }
+  .proof .item .desc { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 14px; }
+  .lnk {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 11px; color: var(--ink-2);
+    transition: all .18s ease;
+  }
+  .lnk:hover { color: var(--accent); border-color: rgba(47,111,94,.35); transform: translateY(-1px); text-decoration: none; }
+  .lnk svg { width: 13px; height: 13px; }
+  .fine { font-size: 11.5px; color: var(--muted); line-height: 1.7; margin: 0; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; }
+    .cols { grid-template-columns: 1fr; }
+    .proof { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 36px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 26px 18px 44px; }
+    .timeline::before { left: 5px; }
+    .timeline li { padding-left: 28px; }
+    .timeline li::before { left: -1px; }
+    .timeline .when { position: static; text-align: left; width: auto; margin-bottom: 6px; }
+    .timeline .when b { display: inline; margin-right: 6px; }
+    .proof { grid-template-columns: 1fr; }
+    .kv { grid-template-columns: 82px 1fr; }
+  }
+  @media print {
+    body { background: #fff; }
+    .wrap { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div>
+      <p class="eyebrow">链上作品记录 · X Layer 测试网 · 2026-12-19</p>
+      <h1>StudyToken<span class="sym">STUDY</span></h1>
+      <p class="lede">
+        一枚为学习研究而部署的标准 ERC-20：没有管理员后门、供应固定、源码已在 OKLink 开源验证，三笔真实链上交易随时可查。
+      </p>
+      <div class="pills">
+        <span class="pill ok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          OKLink 源码已验证开源
+        </span>
+        <span class="pill">Chain ID 1952</span>
+        <span class="pill">Solidity 0.8.24</span>
+        <span class="pill">仅测试网 · 无真实价值</span>
+      </div>
+    </div>
+
+    <aside class="stat-card" aria-label="核心数据">
+      <div class="stat-main">
+        <div class="k">固定总供应（FIXED SUPPLY）</div>
+        <div class="v">1,000,000 <small>STUDY</small></div>
+      </div>
+      <div class="stat-grid">
+        <div><div class="k">链上交易</div><div class="v">3 笔</div></div>
+        <div><div class="k">合约代码</div><div class="v">1,826 B</div></div>
+        <div><div class="k">精度</div><div class="v">18</div></div>
+        <div><div class="k">持有地址</div><div class="v">2 个</div></div>
+      </div>
+    </aside>
+  </header>
+
+  <!-- ============ TIMELINE ============ -->
+  <section>
+    <div class="sec-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <h2>链上足迹</h2>
+      <span class="sub">3 笔交易 · 状态全部成功 · 时间均为北京时间</span>
+    </div>
+
+    <ol class="timeline">
+      <li>
+        <span class="when"><b>12:13:02</b>12-19</span>
+        <div class="tx">
+          <div class="tx-top">
+            <span class="tx-title">合约部署 <span class="tag">DEPLOY</span></span>
+            <a class="tx-hash" href="https://web3.okx.com/explorer/x-layer-testnet/tx/0x4f2ac27860615955afe3c48da53388509a8524a4f536128bebcdecf3d89baeb2" target="_blank" rel="noopener">0x4f2ac278…d89baeb2 ↗</a>
+          </div>
+          <p class="tx-detail">部署 StudyToken，构造参数 <code>("Study Token", "STUDY", 1000000e18)</code>，合约地址 <code>0xA0Cc1dd8…423368</code>。</p>
+          <div class="tx-meta">
+            <span class="chip"><b>区块</b>49194745</span>
+            <span class="chip"><b>gas</b>560,210</span>
+            <span class="chip"><b>手续费</b>0.0000112 OKB</span>
+            <span class="chip"><b>状态</b>1 成功</span>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <span class="when"><b>12:13:33</b>12-19</span>
+        <div class="tx">
+          <div class="tx-top">
+            <span class="tx-title">转账 #1 <span class="tag transfer">TRANSFER</span></span>
+            <a class="tx-hash" href="https://web3.okx.com/explorer/x-layer-testnet/tx/0xc80781d4f2a89123fe20390a820d415fd44e3c28a2115921c49a4158b394a95e" target="_blank" rel="noopener">0xc80781d4…94a95e ↗</a>
+          </div>
+          <p class="tx-detail">部署账户 → <code>0x…dEaD</code> 转出 100 STUDY，验证标准 <code>transfer</code> 与 <code>Transfer</code> 事件生效。</p>
+          <div class="tx-meta">
+            <span class="chip"><b>区块</b>49194776</span>
+            <span class="chip"><b>gas</b>51,416</span>
+            <span class="chip"><b>手续费</b>0.00000103 OKB</span>
+            <span class="chip"><b>状态</b>1 成功</span>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <span class="when"><b>12:14:07</b>12-19</span>
+        <div class="tx">
+          <div class="tx-top">
+            <span class="tx-title">转账 #2 <span class="tag transfer">TRANSFER</span></span>
+            <a class="tx-hash" href="https://web3.okx.com/explorer/x-layer-testnet/tx/0xd2fec9fe66bb855a4fa13aa67f554e32d99e698647fbab15fd2a4934496bea88" target="_blank" rel="noopener">0xd2fec9fe…96bea88 ↗</a>
+          </div>
+          <p class="tx-detail">再转 100 STUDY 至 <code>0x…dEaD</code>，余额核对 999,800 / 200 一致。</p>
+          <div class="tx-meta">
+            <span class="chip"><b>区块</b>49194810</span>
+            <span class="chip"><b>gas</b>34,316</span>
+            <span class="chip"><b>手续费</b>0.00000069 OKB</span>
+            <span class="chip"><b>状态</b>1 成功</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ TWO COLUMNS ============ -->
+  <section class="cols">
+    <div class="card">
+      <h3>合约档案</h3>
+      <dl class="kv">
+        <dt>合约地址</dt>
+        <dd class="mono">0xA0Cc1dd856Ce25c64aC73F103c1B470af4423368</dd>
+        <dt>部署账户</dt>
+        <dd class="mono">0xEBcF2012d531B2aC21Ba725e8790B592e7690a6A</dd>
+        <dt>网络</dt>
+        <dd>X Layer 测试网 · Chain ID 1952 · Gas 币 OKB</dd>
+        <dt>编译器</dt>
+        <dd>v0.8.24+commit.e11b9ed9 · optimizer 200 · EVM paris</dd>
+        <dt>标准与依赖</dt>
+        <dd>OpenZeppelin ERC20（6 个源文件，标准 JSON 输入）</dd>
+        <dt>构造参数</dt>
+        <dd class="mono">"Study Token", "STUDY", 1000000e18</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h3>能力边界 · 刻意做窄</h3>
+      <ul class="cap-list">
+        <li><span class="ic yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>标准转账 transfer <span class="why">ERC-20 标准</span></li>
+        <li><span class="ic yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>授权转账 approve / transferFrom <span class="why">ERC-20 标准</span></li>
+        <li><span class="ic no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>增发 mint <span class="why">无此函数</span></li>
+        <li><span class="ic no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>管理员 owner / 冻结 / 黑名单 <span class="why">无此函数</span></li>
+        <li><span class="ic no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>交易税 / 可升级代理 <span class="why">无此逻辑</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SUPPLY ============ -->
+  <section class="supply" aria-label="持有分布">
+    <div class="supply-head">
+      <span class="t">代币分布 · 1,000,000 STUDY</span>
+      <span class="n">部署时一次性铸造，此后无增发</span>
+    </div>
+    <div class="bar" role="img" aria-label="部署账户 999,800 枚，占 99.98%；0x…dEaD 200 枚，占 0.02%">
+      <div class="seg-a" style="width: 99.98%"></div>
+      <div class="seg-b" style="width: 0.02%"></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#2f6f5e"></i>部署账户 0xEBcF…0a6A<b>999,800</b>（99.98%）</span>
+      <span><i style="background:#c97b3f"></i>0x…dEaD<b>200</b>（0.02%，两笔演示转账）</span>
+    </div>
+  </section>
+
+  <!-- ============ PROOF ============ -->
+  <section>
+    <div class="sec-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <h2>四道验证</h2>
+      <span class="sub">从本地到链上，每一层都有可复核的证据</span>
+    </div>
+    <div class="proof">
+      <div class="item">
+        <div class="num">7/7</div>
+        <div class="lbl">本地单元测试</div>
+        <div class="desc">元数据、铸造、转账事件、授权、余额不足回滚、零供应回滚、无后门检查</div>
+      </div>
+      <div class="item">
+        <div class="num">1:1</div>
+        <div class="lbl">本地节点端到端</div>
+        <div class="desc">Hardhat 节点演练：部署 → 链上核对 → 转账 100 STUDY，全部通过</div>
+      </div>
+      <div class="item">
+        <div class="num">3</div>
+        <div class="lbl">测试网链上核对</div>
+        <div class="desc">代码 1,826 字节、totalSupply 1,000,000、18 精度、owner() 不存在</div>
+      </div>
+      <div class="item">
+        <div class="num">✓</div>
+        <div class="lbl">OKLink 开源验证</div>
+        <div class="desc">标准 JSON 输入，GUID 429f9850…79cc8，状态 Success</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="links">
+      <a class="lnk" href="https://www.oklink.com/xlayer-test/address/0xA0Cc1dd856Ce25c64aC73F103c1B470af4423368" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        OKLink 浏览器 · 合约与源码
+      </a>
+      <a class="lnk" href="https://web3.okx.com/explorer/x-layer-testnet/address/0xA0Cc1dd856Ce25c64aC73F103c1B470af4423368" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        OKX 浏览器 · 交易记录
+      </a>
+      <a class="lnk" href="https://web3.okx.com/explorer/x-layer-testnet/tx/0x4f2ac27860615955afe3c48da53388509a8524a4f536128bebcdecf3d89baeb2" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        部署交易
+      </a>
+      <a class="lnk" href="https://web3.okx.com/explorer/x-layer-testnet/tx/0xc80781d4f2a89123fe20390a820d415fd44e3c28a2115921c49a4158b394a95e" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        转账交易 #1
+      </a>
+      <a class="lnk" href="https://web3.okx.com/explorer/x-layer-testnet/tx/0xd2fec9fe66bb855a4fa13aa67f554e32d99e698647fbab15fd2a4934496bea88" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        转账交易 #2
+      </a>
+    </div>
+    <p class="fine">
+      声明：本页面记录的是部署在 X Layer <strong>测试网</strong>的研究用代币，测试币无任何市场价值，不可兑换、不可交易，也不代表任何投资、募资或上线交易所的计划。数据截至 2026-12-19；页面源码位于 E:\xlayer-test-token\showcase.html。
+    </p>
+  </footer>
+
+</main>
+</body>
+</html>
