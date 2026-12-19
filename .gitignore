@@ -9,3 +9,4 @@ hardhat-node.log
 deployments/hardhat.json
 deployments/localhost.json
 tools/oklink_verify_payload.json
+gh-login*.log
